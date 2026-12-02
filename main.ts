@@ -58,6 +58,12 @@ if (ENTRY.includes("  ")) {
   fail("entry contains a doubled space");
 }
 
+// Must name the arena itself: the slogan is for make.fun, so the
+// name has to appear in the line.
+if (!ENTRY.includes("make.fun")) {
+  fail("entry must name make.fun");
+}
+
 // --- Write ----------------------------------------------------------------
 mkdirSync(dirname(OUTPUT_PATH), { recursive: true });
 writeFileSync(OUTPUT_PATH, ENTRY, "utf8");
